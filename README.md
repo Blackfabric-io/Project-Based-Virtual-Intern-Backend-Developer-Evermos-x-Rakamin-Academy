@@ -1,5 +1,5 @@
 # Halted
-Pass the given submission time by Rakamin (1 month), but I still work on this anyway as side-project
+
 ## 🔄 Project Status
 
 **Current completion: ~50%**
@@ -12,15 +12,13 @@ Pass the given submission time by Rakamin (1 month), but I still work on this an
 
 🚧 In Progress:
 - Store management
-- Category system
-- Transaction processing
-- Product logging
+- Transaction 
 
 # Evermos E-commerce API
 
-A RESTful API service built with Go for Evermos, a Muslim-focused social commerce platform. This project implements clean architecture principles and provides essential e-commerce functionalities.
+Developed scalable e-commerce backend service for Evermos using Go & MySQL. Implemented secure JWT authentication, RESTful APIs with advanced filtering, regional API integration, and file upload system. Applied clean architecture patterns for scalability.
 
-## 🌟 Features
+## Features
 
 ### Core Services
 - **Authentication**
@@ -43,17 +41,7 @@ A RESTful API service built with Go for Evermos, a Muslim-focused social commerc
   - Product image upload
   - User avatar management
 
-## 🏗 Architecture
-
-The project follows Clean Architecture principles with the following layers:
-```go
-├── domain          # Enterprise business rules
-├── repository      # Database operations
-├── usecase         # Application business rules
-└── delivery        # External interfaces (HTTP handlers)
-```
-
-## 🛠 Tech Stack
+## Tech Stack
 
 - **Backend:** Go 1.19+
 - **Database:** MySQL
@@ -61,39 +49,11 @@ The project follows Clean Architecture principles with the following layers:
 - **API Documentation:** Swagger/OpenAPI
 - **Development Tools:** Git, Make
 
-## 📋 Prerequisites
+## Prerequisites
 
 - Go 1.19 or higher
 - MySQL 8.0+
-- Make (optional, for using Makefile commands)
-
-## 🚀 Getting Started
-
-1. Clone the repository
-```bash
-git clone https://github.com/yourusername/evermos-api.git
-```
-
-2. Set up environment variables
-```bash
-cp .env.example .env
-# Edit .env with your configurations
-```
-
-3. Install dependencies
-```bash
-go mod download
-```
-
-4. Run migrations
-```bash
-make migrate
-```
-
-5. Start the server
-```bash
-make run
-```
+- Make
 
 ## 📝 API Documentation
 
