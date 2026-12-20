@@ -1,67 +1,62 @@
-# Halted
+# Evermos e-commerce API
 
-## 🔄 Project Status
+An unfinished REST API in Go and MySQL for an online store. I wrote it in late 2024 for the Rakamin Academy project-based virtual internship with Evermos. The brief was a training exercise. It was not work for Evermos itself.
 
-**Current completion: ~50%**
+**Status:** paused, and it does not build yet. Several files still have syntax errors. I keep it public to show how the code is organised, and I list what is missing below.
 
-✅ Completed:
-- Basic authentication
-- Product management
-- Regional integration
-- File upload structure
+## What is here
 
-🚧 In Progress:
-- Store management
-- Transaction 
+| Area | State |
+| --- | --- |
+| Registration and sign-in | Drafted. Passwords are hashed with bcrypt, and registration also creates a store |
+| Profile | Drafted, read only |
+| Product list | Drafted, with search, category, store and price filters, and pages |
+| Provinces and cities | Drafted. Reads the public `emsifa/api-wilayah-indonesia` data |
+| Image upload | Started. The service function is not finished |
+| Creating, changing and deleting products | Not started, apart from the interface |
+| Store management and transactions | Not started |
+| Automated tests and API documentation | Not started |
 
-# Evermos E-commerce API
+## Routes
 
-Developed scalable e-commerce backend service for Evermos using Go & MySQL. Implemented secure JWT authentication, RESTful APIs with advanced filtering, regional API integration, and file upload system. Applied clean architecture patterns for scalability.
+| Method | Path | Needs a token |
+| --- | --- | --- |
+| `POST` | `/auth/register` | No |
+| `POST` | `/auth/login` | No |
+| `GET` | `/api/profile` | Yes |
+| `GET` | `/api/products` | Yes |
+| `GET` | `/api/regions/provinces` | Yes |
+| `GET` | `/api/regions/provinces/:provinceID/cities` | Yes |
+| `POST` | `/api/upload/product` | Yes |
+| `POST` | `/api/upload/avatar` | Yes |
 
-## Features
+These are the routes the code declares. None has been tested end to end.
 
-### Core Services
-- **Authentication**
-  - User registration with automatic store creation
-  - JWT-based authentication
-  - Profile management
-  
-- **Product Management**
-  - Product CRUD operations
-  - Advanced filtering and pagination
-  - Category-based organization
-  - Price range filtering
+## How the code is organised
 
-- **Location Services**
-  - Integration with Indonesian Regional API
-  - Province and city data management
-  - Address validation
+```text
+cmd/main.go              start-up
+configs/                 database connection
+internal/domain/         data types and interfaces
+internal/repository/     database queries
+internal/usecase/        product rules and paging
+internal/service/        region data and file uploads
+internal/delivery/http/  routes and handlers
+pkg/middleware/          token check
+pkg/utils/               file names and file checks
+```
 
-- **File Management**
-  - Product image upload
-  - User avatar management
+A request goes from a handler to a use case to a repository. Sign-in is the exception: it still reads the database from the handler.
 
-## Tech Stack
+## Settings
 
-- **Backend:** Go 1.19+
-- **Database:** MySQL
-- **Authentication:** JWT
-- **API Documentation:** Swagger/OpenAPI
-- **Development Tools:** Git, Make
+The program reads its settings from environment variables and stops if one is missing. `.env.example` lists all six: `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` and `JWT_SECRET`. It does not load the `.env` file for you, so export the values in your shell.
 
-## Prerequisites
+You need Go 1.23.3 or later and MySQL 8. There are no run steps here because the project does not build. I will add them when it does.
 
-- Go 1.19 or higher
-- MySQL 8.0+
-- Make
+## What I would do next
 
-## 📝 API Documentation
-
-API documentation is available at `/swagger/index.html` when running the server.
-
-Key endpoints:
-- `POST /auth/register` - User registration
-- `POST /auth/login` - User authentication
-- `GET /products` - List products with filtering
-- `POST /products` - Create new product
-- `GET /regions` - Get regional data
+1. Make `go build ./...` pass.
+2. Finish the upload service, or remove it.
+3. Add tests for sign-in, the token check and the product filters.
+4. Add run steps that someone else has followed.
